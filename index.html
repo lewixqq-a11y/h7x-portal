@@ -1,4 +1,3 @@
-$html = @'
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,462 +7,168 @@ $html = @'
   <style>
     :root {
       --bg: #050507;
+      --surface: #0b0c10;
       --card: #101218;
-      --card-2: #171a22;
-      --border: rgba(255,255,255,0.09);
-      --border-hi: rgba(255,255,255,0.2);
+      --card-2: #161922;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(255, 255, 255, 0.22);
       --text: #f4f4f6;
       --muted: #8e92a4;
       --ok: #10b981;
       --warn: #f59e0b;
       --bad: #ef4444;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: Inter, system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 64px;
+      padding: 20px 16px 72px;
       background-image:
-        radial-gradient(circle at 50% -15%, rgba(255,255,255,0.08), transparent 55%),
-        linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+        radial-gradient(circle at 50% -12%, rgba(255, 255, 255, 0.07), transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
       background-size: 100% 100%, 36px 36px, 36px 36px;
+      line-height: 1.5;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 10px;
-      padding: 8px 14px 8px 8px; border-radius: 999px;
-      background: var(--card); border: 1px solid var(--border-hi);
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(14, 15, 20, 0.88);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
     }
-    .pill img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; filter: grayscale(1); }
-    .online {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 12px; padding: 3px 9px; border-radius: 999px;
-      background: rgba(16,185,129,0.14); color: #34d399;
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 999px;
+      background: #12141b;
+      border: 1px solid var(--border);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+    .brand-pill img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(1) contrast(1.08);
+    }
+
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .nav-btn.active {
+      background: #f4f4f6;
+      color: #090a0e;
+      font-weight: 600;
+    }
+
+    .hero-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-head h1 {
+      font-size: clamp(24px, 3.8vw, 34px);
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .hero-head p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px; margin-bottom: 18px;
-    }
-    .hero { display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: center; }
-    @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } }
-    .avatar-box {
-      position: relative; width: 150px; height: 150px; margin: 0 auto;
-      border-radius: 24px; border: 1px solid var(--border-hi); background: #090a0e;
-    }
-    .avatar-box img { width: 100%; height: 100%; border-radius: 23px; object-fit: cover; filter: grayscale(1); }
-    .avatar-tag {
-      position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
-      background: var(--card-2); border: 1px solid var(--border-hi);
-      padding: 3px 10px; border-radius: 999px; font-size: 12px; white-space: nowrap;
-    }
-    h1 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .muted { color: var(--muted); font-size: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
-    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: #090a0e; color: var(--text); font-size: 14px;
-    }
-    textarea { min-height: 92px; resize: vertical; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-2); color: var(--text); font-size: 13px; cursor: pointer;
-    }
-    .btn:hover { border-color: var(--border-hi); }
-    .btn-primary { background: #f4f4f6; color: #090a0e; border-color: #f4f4f6; font-weight: 600; }
-    .btn-danger { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.35); color: #fca5a5; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .chip {
-      padding: 6px 11px; border-radius: 999px; font-size: 12px;
-      border: 1px solid var(--border); background: rgba(255,255,255,0.03); cursor: pointer;
-    }
-    .custom-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; margin-top: 8px; }
-    @media (max-width: 600px) { .custom-row { grid-template-columns: 1fr; } }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .stat .num { font-size: 22px; font-weight: 700; margin-top: 4px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); font-size: 12px; }
-    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
-    .b-new { background: rgba(59,130,246,0.18); color: #93c5fd; }
-    .b-work { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .b-done { background: rgba(16,185,129,0.18); color: #6ee7b7; }
-    .b-rej { background: rgba(239,68,68,0.18); color: #fca5a5; }
-    .hidden { display: none !important; }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
-      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal { width: 100%; max-width: 520px; background: var(--card); border: 1px solid var(--border-hi); border-radius: 18px; padding: 20px; }
-    .toast {
-      position: fixed; right: 18px; bottom: 18px; z-index: 60;
-      background: var(--card-2); border: 1px solid var(--border-hi); padding: 11px 15px; border-radius: 12px; font-size: 13px;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="row-between">
-      <div class="pill">
-        <img id="av1" alt="avatar" />
-        <div>
-          <div class="mono" style="font-weight:700;" id="brandTop">.gg/h7x</div>
-          <div class="muted mono" style="font-size:11px;" id="linkPreview">local://h7x</div>
-        </div>
-        <span class="online mono"><span class="dot"></span>online</span>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn" onclick="showTab('form')">Заявка</button>
-        <button class="btn" onclick="openTrack()">Статус по ID</button>
-        <button class="btn" onclick="showTab('admin')">Админ-панель</button>
-      </div>
-    </div>
-
-    <section id="tabForm">
-      <div class="card hero">
-        <div class="avatar-box">
-          <img id="av2" alt="emblem" />
-          <span class="avatar-tag mono" id="brandTag">.gg/h7x</span>
-        </div>
-        <div>
-          <h1>Форма заявки <span class="mono" id="brandH1">.gg/h7x</span></h1>
-          <p class="muted">Оставьте заявку любой формы с произвольными полями или откройте админ-панель (пароль: <span class="mono">admin</span>).</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center;">
-            <input id="slugInput" class="mono" value="h7x" style="max-width:160px; padding:7px 10px; font-size:12px;" oninput="updateBrand()" />
-            <span class="mono muted" style="font-size:12px;" id="customUrlText">http://127.0.0.1:8080/h7x</span>
-            <button class="btn" style="padding:7px 11px; font-size:12px;" onclick="copyLink()">Копировать ссылку</button>
-            <label class="btn" style="padding:7px 11px; font-size:12px;">
-              Загрузить аву
-              <input type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)" />
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <form class="card" onsubmit="createRequest(event)">
-        <div class="row-between" style="margin-bottom:8px;">
-          <h2 style="font-size:18px;">Новая заявка</h2>
-          <div class="chips" style="margin-top:0;">
-            <button type="button" class="chip" onclick="setPreset('Заказ разработки', [['Бюджет',''],['Срок','']])">Разработка</button>
-            <button type="button" class="chip" onclick="setPreset('Техподдержка', [['Окружение','']])">Поддержка</button>
-            <button type="button" class="chip" onclick="setPreset('Свободная форма', [])">Свободная</button>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <label>Имя / Никнейм *</label>
-            <input id="fAuthor" required placeholder="sparkworld" />
-          </div>
-          <div>
-            <label>Контакт (Telegram / Discord / Email) *</label>
-            <input id="fContact" required placeholder="@username" />
-          </div>
-          <div>
-            <label>Категория</label>
-            <select id="fCategory">
-              <option>Заказ разработки</option>
-              <option>Техподдержка</option>
-              <option>Сотрудничество</option>
-              <option>Свободная форма</option>
-            </select>
-          </div>
-          <div>
-            <label>Приоритет</label>
-            <select id="fPriority">
-              <option>Обычный</option>
-              <option>Высокий</option>
-              <option>Срочный</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="margin-top:14px;">
-          <label>Описание *</label>
-          <textarea id="fDesc" required placeholder="Опишите задачу..."></textarea>
-        </div>
-
-        <div style="margin-top:14px;">
-          <div class="row-between" style="margin-bottom:4px;">
-            <label style="margin:0;">Дополнительные поля</label>
-            <div class="chips" style="margin:0;">
-              <button type="button" class="chip" onclick="addField('Telegram','')">+ Telegram</button>
-              <button type="button" class="chip" onclick="addField('Discord','')">+ Discord</button>
-              <button type="button" class="chip" onclick="addField('Бюджет','')">+ Бюджет</button>
-              <button type="button" class="chip" onclick="addField('','')">+ Своё поле</button>
-            </div>
-          </div>
-          <div id="customFields"></div>
-        </div>
-
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
-          <button type="reset" class="btn" onclick="clearFields()">Очистить</button>
-          <button type="submit" class="btn btn-primary">Отправить заявку</button>
-        </div>
-      </form>
-    </section>
-
-    <section id="tabLogin" class="hidden">
-      <div class="card" style="max-width:400px; margin:24px auto; text-align:center;">
-        <img id="av3" alt="admin" style="width:68px; height:68px; border-radius:50%; object-fit:cover; margin:0 auto 10px; filter:grayscale(1);" />
-        <h2 style="font-size:20px; margin-bottom:6px;">Админ-панель</h2>
-        <p class="muted" style="margin-bottom:14px;">Пароль: <span class="mono">admin</span></p>
-        <form onsubmit="doLogin(event)">
-          <div style="text-align:left; margin-bottom:12px;">
-            <label>Пароль</label>
-            <input id="passInput" type="password" required placeholder="admin" />
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="submit" class="btn btn-primary" style="flex:1;">Войти</button>
-            <button type="button" class="btn" onclick="demoLogin()">Быстрый вход</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <section id="tabAdmin" class="hidden">
-      <div class="stats" id="statsBox"></div>
-      <div class="card">
-        <div class="row-between">
-          <div style="display:flex; gap:8px; flex-wrap:wrap; flex:1;">
-            <input id="qInput" placeholder="Поиск по ID, автору, тексту..." style="max-width:250px;" oninput="renderTable()" />
-            <select id="stFilter" style="max-width:165px;" onchange="renderTable()">
-              <option value="ALL">Все статусы</option>
-              <option>Новая</option>
-              <option>В работе</option>
-              <option>Выполнена</option>
-              <option>Отклонена</option>
-            </select>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="exportJson()">JSON</button>
-            <button class="btn" onclick="exportCsv()">CSV</button>
-            <button class="btn btn-danger" onclick="logout()">Выйти</button>
-          </div>
-        </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th><th>Автор</th><th>Категория</th><th>Приоритет</th><th>Статус</th><th>Дата</th><th>Действия</th>
-              </tr>
-            </thead>
-            <tbody id="tableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="modal-bg hidden" id="trackModal" onclick="if(event.target===this) closeTrack()">
-    <div class="modal">
-      <div class="row-between" style="margin-bottom:12px;">
-        <h3 style="font-size:17px;">Статус заявки по ID</h3>
-        <button class="btn" style="padding:4px 9px;" onclick="closeTrack()">✕</button>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <input id="trackInput" class="mono" placeholder="H7X-1001" />
-        <button class="btn btn-primary" onclick="findTicket()">Найти</button>
-      </div>
-      <div id="trackOut" style="margin-top:14px;"></div>
-    </div>
-  </div>
-
-  <div class="modal-bg hidden" id="detailModal" onclick="if(event.target===this) closeDetail()">
-    <div class="modal" id="detailBox"></div>
-  </div>
-
-  <div class="toast hidden" id="toast"></div>
-
-  <script>
-    const AVATAR_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" fill="#18191d"/><rect x="64" y="24" width="144" height="180" fill="none" stroke="#d4d4d8" stroke-width="3" opacity="0.65"/><ellipse cx="128" cy="74" rx="84" ry="16" transform="rotate(-12 128 74)" fill="none" stroke="#f4f4f5" stroke-width="3.5" opacity="0.85"/><path d="M56 176 Q24 152 38 124 Q52 136 66 132 Q54 114 70 102 Q82 118 92 122 Z" fill="#e4e4e7" opacity="0.85"/><path d="M200 176 Q232 152 218 124 Q204 136 190 132 Q202 114 186 102 Q174 118 164 122 Z" fill="#e4e4e7" opacity="0.85"/><path d="M62 246 C62 184 90 156 128 156 C166 156 194 184 194 246 Z" fill="#52525b"/><circle cx="128" cy="128" r="52" fill="#f4f4f5"/><path d="M74 126 C74 74 182 74 182 126 C174 102 158 94 128 94 C98 94 82 102 74 126 Z" fill="#3f3f46"/><ellipse cx="108" cy="134" rx="7" ry="10" fill="#18181b"/><ellipse cx="148" cy="134" rx="7" ry="10" fill="#18181b"/><circle cx="106" cy="130" r="2.5" fill="#fff"/><circle cx="146" cy="130" r="2.5" fill="#fff"/><path d="M121 154 Q128 159 135 154" fill="none" stroke="#27272a" stroke-width="2.5" stroke-linecap="round"/></svg>`);
-    const DB_KEY = "h7x_db_v2";
-    const AV_KEY = "h7x_av_v2";
-    const SLUG_KEY = "h7x_slug_v2";
-    let authed = false;
-
-    const initial = [
-      { id: "H7X-1001", author: "sparkworld", contact: "@sparkworld", category: "Заказ разработки", priority: "Высокий", status: "В работе", desc: "Тестовая заявка в системе .gg/h7x.", fields: [{ k: "Бюджет", v: "3000 ₽" }], note: "В работе", date: new Date().toISOString() }
-    ];
-
-    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
-    function toast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg; t.classList.remove("hidden");
-      clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 2400);
-    }
-    function loadDb() {
-      try { return JSON.parse(localStorage.getItem(DB_KEY)) || [...initial]; } catch { return [...initial]; }
-    }
-    function saveDb(v) { localStorage.setItem(DB_KEY, JSON.stringify(v)); }
-
-    function applyAv() {
-      const src = localStorage.getItem(AV_KEY) || AVATAR_SVG;
-      ["av1", "av2", "av3"].forEach(id => { const el = document.getElementById(id); if (el) el.src = src; });
-    }
-    function uploadAvatar(e) {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { localStorage.setItem(AV_KEY, r.result); applyAv(); toast("Аватарка обновлена"); };
-      r.readAsDataURL(f);
-    }
-    function updateBrand() {
-      const raw = (document.getElementById("slugInput").value || "h7x").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "") || "h7x";
-      localStorage.setItem(SLUG_KEY, raw);
-      const label = raw.startsWith(".") ? raw : `.gg/${raw}`;
-      document.getElementById("brandTop").textContent = label;
-      document.getElementById("brandTag").textContent = label;
-      document.getElementById("brandH1").textContent = label;
-      document.getElementById("linkPreview").textContent = `local://${raw}`;
-      document.getElementById("customUrlText").textContent = `http://127.0.0.1:8080/${raw}`;
-    }
-    function copyLink() {
-      const u = document.getElementById("customUrlText").textContent;
-      navigator.clipboard?.writeText(u);
-      toast("Скопировано: " + u);
-    }
-    function showTab(tab) {
-      document.getElementById("tabForm").classList.add("hidden");
-      document.getElementById("tabLogin").classList.add("hidden");
-      document.getElementById("tabAdmin").classList.add("hidden");
-      if (tab === "form") document.getElementById("tabForm").classList.remove("hidden");
-      if (tab === "admin") {
-        if (authed) { document.getElementById("tabAdmin").classList.remove("hidden"); renderStats(); renderTable(); }
-        else document.getElementById("tabLogin").classList.remove("hidden");
-      }
-    }
-    function addField(k = "", v = "") {
-      const d = document.createElement("div");
-      d.className = "custom-row";
-      d.innerHTML = `<input class="fk" placeholder="Поле" value="${esc(k)}"/><input class="fv" placeholder="Значение" value="${esc(v)}"/><button type="button" class="btn btn-danger" onclick="this.parentElement.remove()">✕</button>`;
-      document.getElementById("customFields").appendChild(d);
-    }
-    function clearFields() { document.getElementById("customFields").innerHTML = ""; }
-    function setPreset(cat, arr) {
-      document.getElementById("fCategory").value = cat;
-      clearFields(); arr.forEach(([k, v]) => addField(k, v));
-    }
-    function createRequest(e) {
-      e.preventDefault();
-      const fields = [...document.querySelectorAll(".custom-row")].map(r => ({
-        k: r.querySelector(".fk").value.trim(), v: r.querySelector(".fv").value.trim()
-      })).filter(x => x.k || x.v);
-      const id = "H7X-" + Math.floor(1000 + Math.random() * 9000);
-      const item = {
-        id,
-        author: document.getElementById("fAuthor").value.trim(),
-        contact: document.getElementById("fContact").value.trim(),
-        category: document.getElementById("fCategory").value,
-        priority: document.getElementById("fPriority").value,
-        status: "Новая",
-        desc: document.getElementById("fDesc").value.trim(),
-        fields, note: "", date: new Date().toISOString()
-      };
-      const db = loadDb(); db.unshift(item); saveDb(db);
-      e.target.reset(); clearFields();
-      toast("Создана заявка " + id);
-      openTrack(id);
-    }
-    function doLogin(e) {
-      e.preventDefault();
-      const p = document.getElementById("passInput").value;
-      if (p === "admin" || p === "admin123") { authed = true; document.getElementById("passInput").value = ""; showTab("admin"); }
-      else toast("Неверный пароль (admin)");
-    }
-    function demoLogin() { authed = true; showTab("admin"); }
-    function logout() { authed = false; showTab("form"); }
-
-    function badge(st) {
-      const c = { "Новая":"b-new","В работе":"b-work","Выполнена":"b-done","Отклонена":"b-rej" }[st] || "b-new";
-      return `<span class="badge ${c}">${esc(st)}</span>`;
-    }
-    function renderStats() {
-      const db = loadDb();
-      document.getElementById("statsBox").innerHTML = `
-        <div class="stat"><div class="muted">Всего</div><div class="num mono">${db.length}</div></div>
-        <div class="stat"><div class="muted">Новые</div><div class="num mono">${db.filter(x=>x.status==="Новая").length}</div></div>
-        <div class="stat"><div class="muted">В работе</div><div class="num mono">${db.filter(x=>x.status==="В работе").length}</div></div>
-        <div class="stat"><div class="muted">Выполнено</div><div class="num mono">${db.filter(x=>x.status==="Выполнена").length}</div></div>`;
-    }
-    function renderTable() {
-      const q = (document.getElementById("qInput").value || "").toLowerCase();
-      const st = document.getElementById("stFilter").value;
-      const rows = loadDb().filter(x => (st === "ALL" || x.status === st) && (!q || `${x.id} ${x.author} ${x.contact} ${x.desc}`.toLowerCase().includes(q)));
-      document.getElementById("tableBody").innerHTML = rows.length ? rows.map(x => `
-        <tr>
-          <td class="mono">${esc(x.id)}</td>
-          <td><b>${esc(x.author)}</b><div class="muted mono" style="font-size:11px;">${esc(x.contact)}</div></td>
-          <td>${esc(x.category)}</td><td>${esc(x.priority)}</td><td>${badge(x.status)}</td>
-          <td class="muted mono" style="font-size:12px;">${new Date(x.date).toLocaleDateString("ru-RU")}</td>
-          <td>
-            <button class="btn" style="padding:5px 9px; font-size:12px;" onclick="openDetail('${esc(x.id)}')">Открыть</button>
-            <button class="btn btn-danger" style="padding:5px 9px; font-size:12px;" onclick="delReq('${esc(x.id)}')">✕</button>
-          </td>
-        </tr>`).join("") : `<tr><td colspan="7" class="muted" style="text-align:center; padding:20px;">Пусто</td></tr>`;
-    }
-    function openDetail(id) {
-      const x = loadDb().find(i => i.id === id); if (!x) return;
-      document.getElementById("detailBox").innerHTML = `
-        <div class="row-between" style="margin-bottom:10px;"><b class="mono">${esc(x.id)}</b><button class="btn" style="padding:4px 9px;" onclick="closeDetail()">✕</button></div>
-        <div class="muted" style="margin-bottom:10px;">${esc(x.author)} (${esc(x.contact)}) • ${esc(x.category)}</div>
-        <p style="background:#090a0e; padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">${esc(x.desc)}</p>
-        ${(x.fields||[]).map(f => `<div class="muted" style="font-size:12px; margin-bottom:4px;"><b>${esc(f.k||"Поле")}:</b> ${esc(f.v)}</div>`).join("")}
-        <div style="margin-top:12px;"><label>Статус</label><select id="dSt">${["Новая","В работе","Выполнена","Отклонена"].map(s=>`<option ${x.status===s?"selected":""}>${s}</option>`).join("")}</select></div>
-        <div style="margin-top:10px;"><label>Заметка</label><textarea id="dNote" style="min-height:66px;">${esc(x.note||"")}</textarea></div>
-        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;"><button class="btn btn-primary" onclick="saveDetail('${esc(x.id)}')">Сохранить</button></div>`;
-      document.getElementById("detailModal").classList.remove("hidden");
-    }
-    function closeDetail() { document.getElementById("detailModal").classList.add("hidden"); }
-    function saveDetail(id) {
-      saveDb(loadDb().map(i => i.id === id ? { ...i, status: document.getElementById("dSt").value, note: document.getElementById("dNote").value } : i));
-      closeDetail(); renderStats(); renderTable(); toast("Сохранено");
-    }
-    function delReq(id) { saveDb(loadDb().filter(i => i.id !== id)); renderStats(); renderTable(); toast("Удалено"); }
-    function openTrack(pref = "") {
-      document.getElementById("trackModal").classList.remove("hidden");
-      if (pref) { document.getElementById("trackInput").value = pref; findTicket(); }
-    }
-    function closeTrack() { document.getElementById("trackModal").classList.add("hidden"); }
-    function findTicket() {
-      const q = document.getElementById("trackInput").value.trim().toUpperCase();
-      const x = loadDb().find(i => i.id.toUpperCase() === q);
-      document.getElementById("trackOut").innerHTML = x ? `<div class="stat"><div class="row-between" style="margin-bottom:6px;"><b class="mono">${esc(x.id)}</b>${badge(x.status)}</div><p style="font-size:13px;">${esc(x.desc)}</p>${x.note?`<div class="muted" style="font-size:12px; margin-top:8px;">Заметка: ${esc(x.note)}</div>`:""}</div>` : `<div class="muted">Не найдено</div>`;
-    }
-    function exportJson() {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(loadDb(), null, 2)], { type: "application/json" }));
-      a.download = "h7x-requests.json"; a.click();
-    }
-    function exportCsv() {
-      const cols = ["id","author","contact","category","priority","status","desc","date"];
-      const csv = [cols.join(","), ...loadDb().map(r => cols.map(c => `"${String(r[c]||"").replace(/"/g,'""')}"`).join(","))].join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(["\uFEFF"+csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = "h7x-requests.csv"; a.click();
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
     }
 
-    if (!localStorage.getItem(DB_KEY)) saveDb(initial);
-    applyAv();
-    const s = localStorage.getItem(SLUG_KEY); if (s) document.getElementById("slugInput").value = s;
-    updateBrand();
-  </script>
-</body>
-</html>
-'@
+    .step-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
-$dir = "$env:USERPROFILE\Desktop\h7x"
-New-Item -ItemType Directory -Path $dir -Force | Out-Null
-Set-Content -Path "$dir\index.html" -Value $html -Encoding UTF8
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
 
-Start-Process "http://127.0.0.1:8080/h7x/"
-python -m http.server 8080 -d "$env:USERPROFILE\Desktop"
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #1b1f2b;
+      border: 1px solid var(--border-hi);
+      font
